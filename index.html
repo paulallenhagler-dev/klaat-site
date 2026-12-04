@@ -72,6 +72,8 @@ body:not(.is-home) #fieldInfo{opacity:.9;transform:translateY(0)}
 .node.audio.playing .ring{opacity:.64;transform:scale(1.1);animation:breathingRing 2.5s ease-in-out infinite}
 .node.audio.playing .ink{animation:nodeGlow 3.1s ease-in-out infinite}
 .node.fragment{--col:#9f8277;z-index:1}
+.node.field-note .ink{opacity:.55}
+.node.field-note:hover .ink,.node.field-note:focus-visible .ink{opacity:1}
 .node.underfield-gate .ink{border-radius:28%;background:#c98b6e}
 .node.underfield-gate .ring{border-style:dashed;border-color:#bd755f}
 .node.listen-node .ink{width:8px;height:8px;background:#e9d7c1}
@@ -931,6 +933,7 @@ function placements(){
    const extra=pages[current].index%2===0?[[.78,.76],[.20,.18]]:[[.20,.77],[.80,.17]];
    pts.push(...extra);
    if(UF&&UF.gate(current))pts.push([.50,.85]);
+   if(current==="grammar")pts.push([.67,.64]);
    return pts.map(p=>[(bounds.left+p[0]*bounds.width)/W,(bounds.top+p[1]*bounds.height)/H]);
  }
  // New live-drawn chambers have their own constellation placement.
@@ -947,6 +950,7 @@ function destinations(){
    links.push("@fragment:"+String((pages[current].index+7)%24+1).padStart(2,"0"));
  }
  if(UF&&UF.gate(current))links.push(UF.gate(current));
+ if(current==="grammar")links.push("@field-note");
  return links;
 }
 function markResonance(index,kind,points){
@@ -960,15 +964,15 @@ function placeNodes(){
  if(!W||!H)return;
  layer.replaceChildren();hover=-1;const pts=placements(),targets=destinations();
  targets.forEach(function(dest,i){
-  const a=document.createElement("button"),action=dest==="@listen"?"listen":dest.startsWith("@fragment:")?"fragment":dest==="@audio"?"audio":dest==="@read"||dest[0]==="/"?"read":dest==="@observe"?"observe":"portal";
-  a.className="node "+action+(approvedArt[current]?" approved":"")+(UF&&UF.gate(current)===dest?" underfield-gate":"")+(action==="listen"?" listen-node":"");a.type="button";a.style.setProperty("--x",(pts[i][0]*100)+"%");a.style.setProperty("--y",(pts[i][1]*100)+"%");
+  const a=document.createElement("button"),action=dest==="@listen"?"listen":dest.startsWith("@fragment:")?"fragment":dest==="@audio"?"audio":dest==="@read"||dest==="@field-note"||dest[0]==="/"?"read":dest==="@observe"?"observe":"portal";
+  a.className="node "+action+(approvedArt[current]?" approved":"")+(UF&&UF.gate(current)===dest?" underfield-gate":"")+(action==="listen"?" listen-node":"")+(dest==="@field-note"?" field-note":"");a.type="button";a.style.setProperty("--x",(pts[i][0]*100)+"%");a.style.setProperty("--y",(pts[i][1]*100)+"%");
   a.style.setProperty("--col",action==="fragment"?(i%2?C.teal:C.rust):action==="audio"?C.teal:action==="read"?C.bone:action==="observe"?C.purple:i%3===0?C.red:C.rust);
   a.style.setProperty("--dot",i===0?"7px":(action==="audio"?"5.5px":"4.5px"));
    a.style.setProperty("--pulse-time",(5.2+(i*7%6)*.31+(current==="home"?.0:.32))+"s");
    a.style.setProperty("--pulse-offset",(-i*.83-(i%3)*.26)+"s");
   const targetName=meta[dest]?.[0]||dest;
-  a.setAttribute("aria-label",action==="listen"?"Speak to the hidden KLAAT listening field":action==="fragment"?"Play a hidden KLAAT sound fragment":action==="audio"?"Play a KLAAT sound variation":action==="read"?"Read the full Atlas":action==="observe"?"Reveal another observation":"Enter "+targetName);
-  a.title=action==="listen"?"THE LISTENER":action==="fragment"?"∿":action==="audio"?"SOUND":action==="read"?"ATLAS":action==="observe"?"OBSERVATION":targetName;
+  a.setAttribute("aria-label",action==="listen"?"Speak to the hidden KLAAT listening field":action==="fragment"?"Play a hidden KLAAT sound fragment":action==="audio"?"Play a KLAAT sound variation":dest==="@field-note"?"Open KLAAT illustrated guide (PDF)":action==="read"?"Read the full Atlas":action==="observe"?"Reveal another observation":"Enter "+targetName);
+  a.title=action==="listen"?"THE LISTENER":action==="fragment"?"∿":action==="audio"?"SOUND":dest==="@field-note"?"∴":action==="read"?"ATLAS":action==="observe"?"OBSERVATION":targetName;
   a.innerHTML='<span class="ring"></span><span class="ring two"></span><span class="ink"></span>';
   a.addEventListener("mouseenter",function(){hover=i;hint.classList.add("disappear")});a.addEventListener("mouseleave",function(){hover=-1});
   a.addEventListener("focus",function(){hover=i});a.addEventListener("blur",function(){hover=-1});
@@ -986,6 +990,7 @@ function placeNodes(){
      playFragment(parseInt(dest.split(":")[1],10),a);
      return;
    }
+   if(dest==="@field-note"){location.assign("/downloads/field-note-16.pdf");return}
    if(action==="read"){if(typeof window.gtag==="function")window.gtag("event","atlas_open",{from_portal:current});location.href=dest[0]==="/"?dest:"/edition.html";return}
    if(action==="observe"){
      showInscription(meta[current]?.[2]||"");
