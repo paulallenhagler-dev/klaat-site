@@ -159,6 +159,54 @@ header{padding:18px 20px 12px}.logo{width:109px}
   gtag('js', new Date());
   gtag('config', 'G-F3RFL7WKH3');
 </script>
+<style>
+#room .vessel{width:min(100vw,calc((100dvh - 142px)*.75));min-width:0}
+#room .bell{width:max(44px,14%);height:auto;min-height:44px}
+#room .rail{bottom:max(12px,env(safe-area-inset-bottom))}
+#room .rail button,#room .rail a{font-size:11px;letter-spacing:.12em}
+#room .rail button:hover,#room .rail a:hover,#room .bell:focus-visible{color:#e9a573}
+#room .bell.playing{box-shadow:0 0 32px #fdc3846b inset;outline:1px solid #edbc8177}
+#room .pin:focus-visible,#room .bell:focus-visible,.node:focus-visible{outline:2px solid #eee0c6;outline-offset:1px}
+#folio{background:#100f0f;color:#eee6db}
+#folio .bar{background:#100f0ffa}
+#folio .bar button{padding-inline:7px}
+#folio .row{min-height:50px;gap:14px}
+#folio .row span{flex:none}
+#folio .choices button{min-width:44px}
+#folio .choices button.playing{color:#b0d3c0}
+#folio .choices .beat[aria-pressed=true]:hover{color:#17120d}
+#folio article{overflow-wrap:anywhere}
+#folio .hint{font-size:16px;color:#c8bcb1}
+#folio small{letter-spacing:.1em}
+#folio details{margin-top:20px;border-top:1px solid #554e47}
+#folio summary{cursor:pointer;padding:14px 0;color:#dcad90;font:12px/1.6 monospace;letter-spacing:.09em;text-transform:uppercase}
+#folio :focus-visible{outline-offset:1px}
+#folio #folioTitle:focus{outline:none}
+#folio .tune input{height:36px}
+#folio .score{background:radial-gradient(ellipse,#241913,#100f0f 70%)}
+#folio .serial{font-size:11px;letter-spacing:.09em;font-family:monospace;color:#ddab8d}
+#folio #sample-name{font:13px monospace;color:#aecfbd;min-height:1.3em}
+#room .vessel img{pointer-events:none}
+#approvedPoster{width:min(100vw,calc((100dvh - 142px) * .562799));}
+#floor{pointer-events:none}
+#floor .floorleft{pointer-events:auto}
+#navigator{color:#dfd4c4;z-index:13}
+#floor,#navigator{bottom:max(12px,env(safe-area-inset-bottom))}
+#room .bell,#room .pin,.node{touch-action:manipulation}
+#floor #position{letter-spacing:.09em}
+.node{width:44px;height:44px}
+body.has-approved .node.approved .ink{opacity:.73}
+body.has-approved .node.approved .ring{border-color:#dbba8c}
+#where{position:fixed;left:50%;transform:translateX(-50%);bottom:max(15px,env(safe-area-inset-bottom));z-index:13;pointer-events:none;background:#100d0bee;padding:9px 14px;border-radius:2px;font:11px/1.4 monospace;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:#efca9f}
+#where:empty{display:none}
+#first-mark{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);font:10px/1.6 monospace;letter-spacing:.16em;color:#d2c3ae;text-transform:uppercase;white-space:nowrap;pointer-events:none;animation:fadeHint 9s both;background:#0c0908a6;padding:6px 10px}
+@keyframes fadeHint{0%,100%{opacity:0}15%,75%{opacity:1}}
+@media(max-width:720px){#where{bottom:70px;width:max-content;max-width:90vw}#folio .row{font-size:18px}#room .vessel{width:min(100vw,calc((100dvh - 120px)*.75))}#approvedPoster{width:min(100vw,calc((100dvh - 120px)*.562799))}#room .rail button,#room .rail a{font-size:10px}#first-mark{bottom:calc(50% - min(67vw,50dvh - 60px));font-size:9px}}
+@media(max-height:540px){header{padding:3px 18px}#room .vessel,#approvedPoster{width:auto;height:calc(100dvh - 104px)}#room .vessel img{width:100%;height:100%}#room .rail,#navigator,#floor{bottom:3px}#first-mark{display:none}#room .pin{width:40px;height:40px;min-height:40px}#room .bell{min-height:40px;width:40px}#fieldInfo{display:none}}
+@media(prefers-reduced-motion:reduce){#first-mark{animation:none}#room *,#folio *,.node *{animation:none!important;transition:none!important}}
+#folio .row[aria-current=true]{color:#99cabe}
+@media(max-height:390px){#room .bell{width:36px;min-height:36px}#room .pin{min-height:36px;width:36px;height:36px}}
+</style>
 </head>
 <body class="is-home"><style>
 #room,#folio,#navigator{--c:#ef936f;--p:#ede5d8;--m:#b8ac9e;color:var(--p);font:16px/1.5 Georgia,serif}
@@ -269,10 +317,10 @@ body.old.is-home #room{display:none}body.old.is-home #field,body.old.is-home #no
 <div id="nodes" aria-label="Interactive field passages"></div>
 <div id="veil"></div>
 <footer id="floor">
- <div class="floorleft"><button id="back" aria-label="Return to the previous field">↶</button><span id="position">00 / 36</span></div>
+ <div class="floorleft"><button id="back" aria-label="Return to the previous field">↶</button><span id="position">00 / 42</span></div>
  <a class="home-contact" href="mailto:paulallenhagler@gmail.com">paulallenhagler@gmail.com</a>
  </footer>
-<div id="quiet" aria-hidden="true"></div>
+<output id="where"></output><div id="quiet" aria-hidden="true"></div>
 <!-- Prefer the new full-length performance assembled from the lossless AAC source.
      Keep the previous recording as a working fallback in the meantime. -->
 <audio id="sourceAudio" loop preload="none">
@@ -468,18 +516,18 @@ function ensure(){
  document.head.appendChild(css);
  screen=document.createElement("div");screen.id="klaat-listening";screen.hidden=true;
  screen.setAttribute("role","dialog");screen.setAttribute("aria-modal","true");screen.setAttribute("aria-labelledby","klaat-listening-name");
- screen.innerHTML='<div class="k-shell"><div class="k-head"><div class="k-orbit" aria-hidden="true"></div><div><h2 id="klaat-listening-name">THE LISTENING FIELD</h2><div class="k-kicker">AN ANSWERING MARK / KLAAT</div></div><button type="button" class="k-close" aria-label="Leave the listening chamber">×</button></div><div class="k-messages" role="log" aria-live="polite" aria-label="Conversation with the listening field"></div><form class="k-form"><label class="sr" for="klaat-question">Speak to the listening field</label><input id="klaat-question" maxlength="240" autocomplete="off" placeholder="ASK THE FIELD" aria-label="Ask the KLAAT listening field"><button class="k-send" type="submit">SEND</button></form></div>';
+ screen.innerHTML='<div class="k-shell"><div class="k-head"><div class="k-orbit" aria-hidden="true"></div><div><h2 id="klaat-listening-name">THE LISTENING FIELD</h2><div class="k-kicker">KLAAT / RESPONSES FROM A LOCAL TEXT COLLECTION</div></div><button type="button" class="k-close" aria-label="Leave the listening chamber">×</button></div><div class="k-messages" role="log" aria-live="polite" aria-label="Conversation with the listening field"></div><form class="k-form"><label class="sr" for="klaat-question">Speak to the listening field</label><input id="klaat-question" maxlength="240" autocomplete="off" placeholder="ASK THE FIELD" aria-label="Ask the KLAAT listening field"><button class="k-send" type="submit">SEND</button></form></div>';
  document.body.appendChild(screen);log=screen.querySelector(".k-messages");entry=screen.querySelector("input");
  screen.querySelector(".k-close").addEventListener("click",close);
  screen.querySelector("form").addEventListener("submit",function(e){e.preventDefault();const q=entry.value.trim();if(!q)return;message(q,true);entry.value="";message(answer(q),false)});
 }
 function message(s,human){const p=document.createElement("p");p.className="k-msg "+(human?"k-human":"k-entity");p.dataset.mark=human?"VISITOR":"FIELD";p.textContent=s;log.appendChild(p);log.scrollTop=log.scrollHeight}
-function open(){ensure();if(!screen.hidden)return;screen.hidden=false;log.replaceChildren();topic="";turn=0;
- message("You have found a place that answers. I am not the sound. Ask what the sound leaves behind.",false);
+function open(){ensure();if(!screen.hidden)return;screen.hidden=false;for(const e of document.body.children)if(e!==screen&&!e.inert){e.inert=true;e.dataset.listenInert="1"}log.replaceChildren();topic="";turn=0;
+ message("What did you hear first? Try breath, pulse, silence or return.",false);
  if(visited.has("subsurface")&&visited.has("impactline")&&visited.has("airchamber"))message("THREE STRANDS HAVE ENTERED THIS FIELD.",false);
  entry.focus({preventScroll:true});
 }
-function close(){if(!screen||screen.hidden)return;screen.hidden=true;document.querySelector(".node.listen-node")?.focus({preventScroll:true})}
+function close(){if(!screen||screen.hidden)return;screen.hidden=true;document.querySelectorAll("[data-listen-inert]").forEach(e=>{e.inert=false;delete e.dataset.listenInert});document.querySelector(".node.listen-node")?.focus({preventScroll:true})}
 function isOpen(){return !!screen&&!screen.hidden}
 window.KLAATUnderfield={fields,meta,gate:id=>gates[id]||null,isRoom,positions,draw,mark,open,close,isOpen};
 })();
@@ -575,7 +623,7 @@ const meta={
  deepvoid:["DEEP FIELD","The furthest sound is still connected.","There are no final chambers here."]
 };
 if(UF)Object.assign(meta,UF.meta);
-const pages={};defs.forEach(function(a,i){pages[a[0]]={index:i+1,mode:a[1],links:a[2]}});const totalFields=defs.length;
+const pages=Object.create(null);defs.forEach(function(a,i){pages[a[0]]={index:i+1,mode:a[1],links:a[2]}});const totalFields=defs.length;
 const approvedArt={
  held:"01-held",division:"02-division",room:"03-room",breath:"04-breath",drift:"05-drift",
  omission:"06-omission",harmonics:"07-harmonics",suspension:"08-suspension",threshold:"09-threshold",return:"10-return",
@@ -734,7 +782,7 @@ function drawMotion(t){
  }
  mctx.restore();
 }
-function approvedBounds(){const aspect=941/1672,iw=Math.min(W,H*aspect),ih=iw/aspect;return {left:(W-iw)/2,top:(H-ih)/2,width:iw,height:ih}}
+function approvedBounds(){const aspect=941/1672,iw=Math.min(W,(H-(H<=540?104:W<=720?120:142))*aspect),ih=iw/aspect;return {left:(W-iw)/2,top:(H-ih)/2,width:iw,height:ih}}
 function syncArtwork(){
  const id=approvedArt[current],el=$("approvedImage");
  document.body.classList.toggle("has-approved",!!id);
@@ -785,7 +833,7 @@ async function playVariation(n){
  }
  audio.playbackRate=mode.rate;
  try{
-  if(!audio.paused){audio.currentTime=0}
+  if(audio.error)audio.load()
   // Request playback directly from the visitor's gesture, before awaiting anything.
   const playback=audio.play();
   if(g){try{await g.ac.resume()}catch(e){}}
@@ -843,7 +891,7 @@ function playFragment(n,mark){
  }catch(e){stopFragment()}
 }
 fragmentAudio.addEventListener("ended",stopFragment);
-fragmentAudio.addEventListener("error",function(){if(fragmentPlaying)stopFragment()});
+fragmentAudio.addEventListener("error",function(){if(fragmentPlaying)stopFragment();if(!$("folio").open)showInscription("Fragment unavailable. Try again.")});
 function audioLevel(){
  let v=0,n=0;
  if(signalOn&&audioGraph){
@@ -1055,9 +1103,23 @@ function markResonance(index,kind,points){
  const bounds=approvedBounds(),p=points[index];
  resonanceAt((p[0]*W-bounds.left)/bounds.width,(p[1]*H-bounds.top)/bounds.height,kind);
 }
+/* Preserve the location of each illustration. Move only marks that collide. */
+function fitMarks(points){
+ const taken=[],edge=23,top=H<=540?74:W<720?91:104,end=H-(H<=540?70:81);
+ return points.map(([u,v])=>{
+  const x=Math.max(edge,Math.min(W-edge,W*u)),y=Math.max(top,Math.min(end,H*v));
+  let px=x,py=y;
+  const free=()=>px>=edge&&px<=W-edge&&py>=top&&py<=end&&taken.every(p=>Math.abs(p[0]-px)>=45||Math.abs(p[1]-py)>=45);
+  search:for(let distance=0;distance<=Math.max(W,H);distance+=5){
+   for(let k=0;k<24;k++){px=x+distance*Math.cos(k*Math.PI/12);py=y+distance*Math.sin(k*Math.PI/12);if(free())break search}
+  }
+  taken.push([px,py]);return [px/W,py/H]
+ })
+}
+
 function placeNodes(){
  if(!W||!H)return;
- layer.replaceChildren();hover=-1;const pts=placements(),targets=destinations();
+ layer.replaceChildren();hover=-1;const pts=fitMarks(placements()),targets=destinations();
  targets.forEach(function(dest,i){
   const a=document.createElement("button"),action=dest==="@listen"?"listen":dest.startsWith("@fragment:")?"fragment":dest==="@audio"?"audio":dest==="@read"||dest==="@field-note"||dest[0]==="/"?"read":dest==="@observe"?"observe":"portal";
   a.className="node "+action+(approvedArt[current]?" approved":"")+(UF&&UF.gate(current)===dest?" underfield-gate":"")+(action==="listen"?" listen-node":"")+(dest==="@field-note"?" field-note":"");a.type="button";a.style.setProperty("--x",(pts[i][0]*100)+"%");a.style.setProperty("--y",(pts[i][1]*100)+"%");
@@ -1067,12 +1129,13 @@ function placeNodes(){
    a.style.setProperty("--pulse-offset",(-i*.83-(i%3)*.26)+"s");
   const targetName=meta[dest]?.[0]||dest;
   a.setAttribute("aria-label",action==="listen"?"Speak to the hidden KLAAT listening field":action==="fragment"?"Play a hidden KLAAT sound fragment":action==="audio"?"Play a KLAAT sound variation":dest==="@field-note"?"Open KLAAT illustrated guide (PDF)":action==="read"?"Read the full Atlas":action==="observe"?"Reveal another observation":"Enter "+targetName);
+  if(action==="fragment")a.setAttribute("aria-label","Fragment · "+fragmentFiles[Number(dest.split(":")[1])-1].slice(3));
   a.title=action==="listen"?"THE LISTENER":action==="fragment"?"∿":action==="audio"?"SOUND":dest==="@field-note"?"∴":action==="read"?"ATLAS":action==="observe"?"OBSERVATION":targetName;
   a.innerHTML='<span class="ring"></span><span class="ring two"></span><span class="ink"></span>';
   a.addEventListener("mouseenter",function(){hover=i;hint.classList.add("disappear")});a.addEventListener("mouseleave",function(){hover=-1});
   a.addEventListener("focus",function(){hover=i});a.addEventListener("blur",function(){hover=-1});
   a.addEventListener("click",function(){
-   a.classList.add("tapped");
+   a.classList.add("tapped");setTimeout(()=>a.classList.remove("tapped"),900);
    if(action==="listen"){if(UF)UF.open();return}
    if(action==="audio"){
      const last=currentMode;let next=Math.floor(Math.random()*audioModes.length);
@@ -1106,17 +1169,19 @@ function placeNodes(){
  if(signalOn){const a=layer.querySelector(".node.audio");if(a){activeSoundNode=a;a.classList.add("playing")}}
 }
 function travel(id,replace){
- if(changing||!(id==="home"||pages[id]))return;
+ if(!(id==="home"||pages[id]))return;
+ if(changing){clearTimeout(travel.pending);travel.pending=setTimeout(()=>travel(id,replace),90);return}
+ clearTimeout(travel.pending);if(fragmentPlaying)stopFragment();
  if(!replace&&typeof window.gtag==="function")window.gtag("event","portal_enter",{portal_id:id,from_portal:current});
  changing=true;hover=-1;veil.classList.add("on");setTimeout(function(){
   if(replace){const at=path.lastIndexOf(id);path=at>=0?path.slice(0,at+1):["home",id]}else path.push(id);
   current=id;if(UF)UF.mark(id);if(id!=="home"){been.add(id);try{localStorage.setItem("klaat_field_visited",JSON.stringify(Array.from(been)))}catch(e){}}
   if(!replace)history.pushState({field:id,routePath:path.slice(-48),enteredFromField:true},"","#"+id);
-  placeNodes();veil.classList.remove("on");setTimeout(function(){changing=false},400)
+  placeNodes();veil.classList.remove("on");changing=false;requestAnimationFrame(()=>{if(id!=="home"&&document.activeElement===document.body)$("navigator").focus({preventScroll:true})})
  },reduceMotion?0:370)
 }
 function goBack(){
- if(current==="home")return;
+ if(current==="home"){document.body.classList.remove("old");return}
  if(history.state&&history.state.enteredFromField){history.back();return}
  // Direct deep links did not originate from the field; return home instead of leaving the site.
  const prev=path.length>1?path[path.length-2]:"home";
@@ -1127,7 +1192,7 @@ $("homeLink").addEventListener("click",function(e){e.preventDefault();if(current
 back.addEventListener("click",goBack);
 document.addEventListener("keydown",function(e){if(UF&&UF.isOpen()){if(e.key==="Escape"){e.preventDefault();UF.close()}return}if(e.key==="Escape"||e.key==="Backspace"&&!["INPUT","TEXTAREA"].includes(e.target.tagName)){if(current!=="home"){e.preventDefault();goBack()}}});
 window.addEventListener("popstate",function(e){
- const id=decodeURIComponent(location.hash.slice(1)||"home");
+ const id=location.hash.slice(1)||"home";if($("folio").open)$("folio").close();if(UF?.isOpen())UF.close();
  if(id!=="home"&&!pages[id])return;
  const saved=e.state?.routePath;
  if(Array.isArray(saved)&&saved.length){
@@ -1136,20 +1201,12 @@ window.addEventListener("popstate",function(e){
  }else path=id==="home"?["home"]:["home",id];
  travel(id,true)
 });
-sound.addEventListener("click",function(){if(signalOn){stopAudio();return}playVariation(0)});
-// Audible automatic playback is blocked on most mobile browsers.
-// Begin the source recording on the first touch of the interactive opening field.
-let entrySoundRequested=false;
-document.addEventListener("pointerdown",function(e){
- if(e.target.closest("#folio,#room,#navigator")||entrySoundRequested||signalOn||current!=="home")return;
- if(e.target.closest("a,#sound,#back,.node.fragment"))return;
- entrySoundRequested=true;
- playVariation(0);
-},{passive:true,capture:true});
+sound.addEventListener("click",function(){if(!audio.paused||signalOn){stopAudio();return}playVariation(0)});
+// Start only through explicit play controls.
 audio.addEventListener("pause",function(){if(signalOn)stopAudio()});
 audio.addEventListener("error",function(){$("audioLabel").textContent="AUDIO UNAVAILABLE";$("audioLabel").classList.add("active")});
 let last=0;function animate(ms){
- if(!document.hidden&&(current!=="home"||document.body.classList.contains("old")||signalOn||fragmentPlaying)&&ms-last>(reduceMotion?400:mobile?55:33)){
+ if(!document.hidden&&!$("reading-layer")&&(current!=="home"||document.body.classList.contains("old")||signalOn||fragmentPlaying)&&ms-last>(reduceMotion?400:mobile?55:33)){
   audioLevel();now=ms*.001;draw(now);
   if(approvedArt[current])drawMotion(now);
   last=ms
@@ -1163,9 +1220,9 @@ cv.addEventListener("pointerdown",function(e){
  if(x>=0&&x<=1&&y>=.15&&y<=.73)resonanceAt(x,y,"touch");
 },{passive:true});
 window.addEventListener("resize",size,{passive:true});size();
-const hash=decodeURIComponent(location.hash.slice(1));
+const hash=location.hash.slice(1);
 if(hash&&pages[hash]){
- current=hash;path=["home",hash];been.add(hash);if(UF)UF.mark(hash);
+ current=hash;path=["home",hash];been.add(hash);try{localStorage.setItem("klaat_field_visited",JSON.stringify([...been]))}catch{}if(UF)UF.mark(hash);
  history.replaceState({field:hash,routePath:path.slice(),enteredFromField:false},"","#"+hash);
  placeNodes()
 }else{
@@ -1243,14 +1300,19 @@ function toggleTone(){
 }
 function show(id,remember=true){
  kill();if(fragmentPlaying)stopFragment();
- if(remember&&view&&id!==view)stack.push(view);view=id;
+ if(remember&&view&&id!==view){stack.push(view);if(stack.length>50)stack.shift()}view=id;
  let out="",i=Number(id[1]);
  if(/^m[0-3]$/.test(id)){
  save(id);
- out=title("Movement　0"+(i+1)+" / 04",names[i])+passage(leaves[1][4+i*2])+'<div class="choices">'+frag(clips[i])+'<button data-go="lab">Pulse lab</button></div><small>Follow a mark</small>'+roads[i].map(fieldRow).join("")+item(i<3?"m"+(i+1):"heart",i<3?"Next · "+names[i+1]:"Return to the center","→");
+ out=title("Movement　0"+(i+1)+" / 04",names[i])+passage(leaves[1][4+i*2])+'<div class="choices">'+frag(clips[i])+'<button data-go="lab">Pulse</button><a href="/edition.html#leaf-0'+(i+6)+'">Book I ↗</a></div><small>Follow a mark</small>'+roads[i].map(fieldRow).join("")+item(i<3?"m"+(i+1):"heart",i<3?"Next · "+names[i+1]:"Return to the center","→");
  }else if(id==="map"){
  const seen=defs.filter(d=>been.has(d[0]));
- out=title("Your path　/　"+seen.length+" of "+defs.length,"Field map")+movements()+ '<p class="hint">Follow the marks in each field. A filled dot means you’ve been there. Discoveries stay in this browser.</p>'+(buried()?item("buried","✦  Interference"):'<p class="hint">A second passage opens where Form / Departure, Drum / Absence and Recognition meet.</p>')+item("wander",seen.length===defs.length?"Revisit a random field":"Find an unvisited field")+item("clips","Sound fragments")+item("heart",completed()?"Return · Resonance":"The hollow center")+item("classic","Original field")+'<h3>Places you’ve reached</h3>'+(seen.map(d=>fieldRow(d[0])).join("")||'<p>Your first path will appear here.</p>');
+ const active=pages[current];const linked=active?destinations().filter(k=>Object.hasOwn(pages,k)):[];
+ const nearby=active?'<p>'+meta[current][1]+'</p><small>From here</small>'+linked.map(fieldRow).join("")+'<h3>Four movements</h3>':'<p class="hint">The feet hold the drone. The arms divide it. The head brings it back. Touch the chest to draw with sound.</p>';
+ out=title(active?'Field '+String(active.index).padStart(2,'0')+' / '+totalFields:'KLAAT　 /　 Paul Hagler',active?meta[current][0]:"Field map")+nearby+movements()
+ +'<details><summary>Sound & experiments</summary>'+item("clips","24 sound fragments")+item("lab","The missing beat")+item("heart",completed()?"Return · Resonance":"Resonance")+(found.has("gap")?item("echo","Interval · 2:1"):"")+(buried()?item("buried","Interference"):"")+'</details>'
+ +'<details><summary>Paths　 /　'+seen.length+' of '+defs.length+' visited</summary><p class="hint">A filled dot marks a visit on this browser. Follow the dashed rings to go deeper.</p>'+item("wander",seen.length===defs.length?"Revisit a field":"Find an unvisited field")+item("classic","Original field")+(seen.map(d=>fieldRow(d[0])).join("")||'')+'</details>'
+ +'<div class="choices"><a href="/about.html">About Paul & KLAAT ↗</a><a href="/read.html">Collected writing ↗</a></div>';
  }else if(["heart","echo","buried"].includes(id)){
  const n=id==="echo"?1:id==="buried"?2:completed()?3:0;
  out=title("Study　0"+(n+1),["Resonance","Interval","Interference","Return"][n])+'<canvas class="score" width="800" height="500" aria-label="A harmonic figure traced from the two frequencies"></canvas><label class="tune">Ratio <output id="ratio"></output><input id="pitch" type="range" min="100" max="300" step="1" value="'+[150,200,101,250][n]+'"></label><button id="voice" class="major" data-go="tone">Sound the figure</button><p class="hint">Move the ratio. Two synthesized tones draw one line.</p>'+fieldRow(["harmonics","interval","interference","trace"][n])+item("map","Four movements");
@@ -1264,7 +1326,7 @@ function show(id,remember=true){
  out=title("24 fragments","The listening shelf")+'<p>Play a fragment alone or over the opening performance. Select it again to stop.</p><div class="choices">'+fragmentFiles.map((_,n)=>frag(n+1)).join("")+'</div>';
  }else return;
  page.innerHTML=out+'<p class="hint" id="notice" role="status"></p>';
- if($("pitch")){$("pitch").oninput=plot;plot()}if(!panel.open)panel.showModal();panel.scrollTop=0;sync();$("folioTitle").focus({preventScroll:true});
+ if(id==="lab"&&found.has("gap"))$("answer").innerHTML=item("echo","Interval · 2:1");if($("pitch")){$("pitch").oninput=plot;plot()}if(!panel.open)panel.showModal();panel.scrollTop=0;sync();$("folioTitle").focus({preventScroll:true});
 }
 function route(id,b){
  if(id==="tone"){toggleTone();return}if(id==="close"){panel.close();return}
@@ -1286,9 +1348,9 @@ function route(id,b){
  show(id)
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)route(b.dataset.go,b)});
-panel.addEventListener("close",()=>{if(panel.open)return;kill();stopFragment();stack=[];view=""});
+panel.addEventListener("close",()=>{if(panel.open)return;if(location.search.includes("leaf=")){const u=new URL(location.href);u.searchParams.delete("leaf");history.replaceState(history.state,"",u)}kill();stopFragment();stack=[];view=""});
 panel.addEventListener("click",e=>{if(e.clientX<panel.getBoundingClientRect().left)panel.close()});
-document.addEventListener("keydown",e=>{if(panel.open&&(e.key==="Escape"||e.key==="Backspace")){e.stopImmediatePropagation();e.preventDefault();panel.close()}},true);
+document.addEventListener("keydown",e=>{if(panel.open&&!$("reading-layer")&&(e.key==="Escape"||e.key==="Backspace")){e.stopImmediatePropagation();e.preventDefault();panel.close()}},true);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)kill()});
 for(const el of [audio,fragmentAudio]){
  for(const evt of ["playing","pause","ended"])el.addEventListener(evt,sync);
@@ -1297,11 +1359,54 @@ for(const el of [audio,fragmentAudio]){
 $("homeLink").addEventListener("click",()=>document.body.classList.remove("old"));
 new MutationObserver(refresh).observe(layer,{childList:true});
 refresh();
-const req=new URLSearchParams(location.search).get("leaf");if(req){const url=new URL(location.href);url.searchParams.delete("leaf");history.replaceState(history.state,"",url)}if(req==="plate1"||req==="plate2")show(req==="plate1"?"t2":"t3");else if(/^(texts|t[0145]|lab|map|m[0-3])$/.test(req))show(req);
+const req=new URLSearchParams(location.search).get("leaf");if(req==="plate1"||req==="plate2")show(req==="plate1"?"t2":"t3");else if(/^(texts|t[0145]|lab|map|m[0-3])$/.test(req))show(req);
+function launchReader(url){
+ const cover=document.createElement('dialog');
+ cover.id="reading-layer";cover.setAttribute("aria-label","KLAAT reading room");
+ cover.style.cssText='position:fixed;inset:0;padding:0;border:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;background:#0c0b0a';
+ const frame=document.createElement('iframe');frame.title="KLAAT writing";frame.style.cssText="display:block;width:100%;height:100%;border:0";
+ const leave=document.createElement("button");leave.textContent="← Return";leave.style.cssText="position:absolute;top:12px;left:15px;padding:12px;background:#141210;color:white;border:1px solid #866";leave.onclick=()=>cover.close();
+ cover.append(frame,leave);document.body.append(cover);cover.showModal();
+ const was=document.documentElement.style.overflow;document.documentElement.style.overflow="hidden";
+ cover.addEventListener('close',()=>{document.documentElement.style.overflow=was;cover.remove()},{once:true});
+ frame.onload=()=>{try{leave.hidden=!!frame.contentDocument.getElementById("kmast")}catch{leave.hidden=false}};
+ frame.src=url;
+}
+
+/* Visitors can hear the same performance while reading. */
+window.KlaatReader={audio,toggle:()=>sound.click(),leave(u){
+ const reader=$("reading-layer");if(reader)reader.close();
+ if(!u)return;
+ const tag=u.searchParams.get("leaf");
+ if(tag&&/^(plate[12]|t[0145]|m[0-3]|lab|map|texts)$/.test(tag)){
+  show(tag==="plate1"?"t2":tag==="plate2"?"t3":tag);return
+ }
+ const target=u.hash.slice(1);
+ if(target&&Object.hasOwn(pages,target)){if(panel.open)panel.close();if(target!==current)travel(target)}
+}};
+document.addEventListener('click',e=>{
+ const a=e.target.closest("a[href]");if(!a||e.defaultPrevented||a.target||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const u=new URL(a.href,location.href);
+ if(u.origin!==location.origin||!u.pathname.endsWith('.html')||audio.paused)return;
+ e.preventDefault();if(panel.open)panel.close();if(fragmentPlaying)stopFragment();launchReader(u.href)
+});
+if(!been.size&&!found.size&&!location.search&&current==="home"){
+ const h=document.createElement('div');h.id="first-mark";h.textContent="Touch a mark";$("room").append(h);
+ const clear=()=>h.remove();
+ document.addEventListener("pointerdown",clear,{once:true});document.addEventListener("keydown",clear,{once:true});setTimeout(clear,9000)
+}
+const announce=$('where');
+for(const event of ['pointerover','focusin'])document.addEventListener(event,e=>{
+ const mark=e.target.closest('.node,.pin,.bell');
+ if(mark&&(event==='focusin'&&mark.matches(':focus-visible')||e.pointerType==='mouse'))announce.textContent=mark.getAttribute('aria-label').replace(/^Enter /,'');
+});
+for(const event of ['pointerout','focusout','click'])document.addEventListener(event,()=>announce.textContent='');
+window.addEventListener('pagehide',()=>{kill();stopFragment();if(!audio.paused)stopAudio()});
+
 const art=$("vibration"),pen=art.getContext("2d");
 let stamp=0;
 function resonate(ms){
- if(!document.hidden&&current==="home"&&!panel.open&&ms-stamp>55){
+ if(!document.hidden&&!$("reading-layer")&&current==="home"&&!panel.open&&ms-stamp>55){
  stamp=ms;pen.clearRect(0,0,600,800);
  const level=reduceMotion?.18:.14+.07*Math.cos(ms*.0015)+Math.min(.6,signalEnergy);
  for(const [x,y] of [[300,184],[300,304],[300,638]]){

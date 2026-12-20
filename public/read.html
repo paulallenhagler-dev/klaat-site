@@ -56,15 +56,28 @@ h1 span{color:var(--rust)}
 @media(max-width:450px){h1{font-size:82px}.lede{font-size:23px}.volume h2{font-size:42px}.volume .description{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-</head>
+<link rel="stylesheet" href="/assets/klaat-sound.css?v=9"><script src="/assets/klaat-sound.js?v=9" defer></script></head>
 <body>
-<header class="top">
-<a class="wordmark" href="/" aria-label="KLAAT homepage">KLAAT</a>
-<a class="back" href="/">RETURN TO THE FIELD ↗</a>
-</header>
+<div id="kmast" role="navigation" aria-label="Main"><a href="/" aria-label="KLAAT home">KLAAT</a><button id="kplay" aria-pressed="false">Play</button><a href="/read.html">Read</a></div><div id="kmessage" role="status"></div><div id="klinks" role="navigation" aria-label="Collections"><a href="/about.html">About</a><a href="/edition.html">Book I</a><a href="/listening-field.html">Book II</a><a href="/notes.html">Notes</a><a href="/research.html">Research</a><a href="/archive.html">Studies</a></div>
 <main>
-<div class="intro"><p class="eyebrow">KLAAT　 /　 PAUL HAGLER</p><h1 style="font-size:clamp(53px,9vw,128px);line-height:1">Collected <em>writing</em><span>.</span></h1></div>
+<section class="door"><div><p class="eyebrow">KLAAT　/　PAUL HAGLER</p><h1>Writing</h1><p class="first">The drum falls silent. Where does the next beat happen?</p><a href="/?leaf=t0">What the room keeps　↗</a></div><a href="/?leaf=t0" aria-label="Read What the room keeps" tabindex="-1"><img src="/assets/fields/06-omission.webp" alt=""></a></section>
+<div id="paths"><a href="/edition.html"><small>BOOK I　 /　 18 LEAVES</small>Atlas of the Living Interval <i>↗</i></a><a href="/listening-field.html"><small>BOOK II　 /　 21 LEAVES</small>The Listening Field <i>↗</i></a></div>
 <style>
+body main{padding-top:22px;max-width:1150px}
+.door{display:grid;grid-template-columns:60% 40%;align-items:center;padding:2vw 0 3vw}
+.door h1{font:normal clamp(68px,9vw,120px)/.97 Georgia,serif;letter-spacing:-.055em;margin:0}
+.door .first{font:italic clamp(21px,2.2vw,30px)/1.28 Georgia;color:var(--soft);max-width:24em;margin:20px 0}
+.door a,#paths small{font:11px/1.6 monospace;text-transform:uppercase;letter-spacing:.11em;color:#e8aa83;text-decoration:none}
+.door img{width:100%;height:clamp(260px,35vh,400px);object-fit:cover;object-position:50% 39%;mask-image:radial-gradient(ellipse 62% 58%,#000 57%,transparent 100%)}
+#paths{display:flex;gap:38px}#paths a{flex:1;border-block:1px solid var(--line);padding:22px 0 23px;font:clamp(21px,2.3vw,32px)/1.23 Georgia;color:var(--bone);text-decoration:none}
+#paths small{display:block;color:#a4bdb6;margin-bottom:9px}#paths i{font:15px monospace;color:#d39370}
+#paths a:hover,.door a:hover{color:white;text-decoration:underline;text-underline-offset:5px}
+#works details summary{font-family:Georgia;font-size:clamp(20px,3vw,30px)}
+#works details a{font-size:18px;line-height:1.45;letter-spacing:0}
+#works details:last-child a{font:13px/1.6 Arial,sans-serif;letter-spacing:.035em}
+#works details a span{flex:none}
+@media(max-width:600px){.door{display:block;position:relative;padding:26px 0 35px}.door>div{position:relative;z-index:1}.door>a{position:absolute;inset:-10px -12px 0 30%;opacity:.25;pointer-events:none}.door .first{max-width:14em}#paths{display:block}#paths a{display:block;padding:16px 0}#paths a+a{border-top:none}#works details a{gap:12px}#works details summary{padding-block:16px}}
+</style><style>
 #find{width:100%;padding:18px 4px;background:none;color:var(--bone);font:21px Georgia;border:0;border-bottom:1px solid #69605b;margin:28px 0 10px}
 #works summary{font-size:clamp(25px,4vw,39px);cursor:pointer;padding:17px 0;color:var(--bone)}
 #works details{border-bottom:1px solid var(--line)}
@@ -73,13 +86,13 @@ h1 span{color:var(--rust)}
 #works a[hidden]{display:none}#works a:hover{color:var(--teal)}#works a span,#result{font:11px monospace;color:#baa993;letter-spacing:.08em}
 #works a:after{content:"↗";font:14px monospace;color:var(--rust);margin-left:auto}#works{margin-bottom:75px}
 </style>
-<input type="search" id="find" placeholder="Search titles and subjects" aria-label="Search the collected writing"><p id="result" role="status"></p>
-<div id="works"><details open><summary>Short works</summary><a href="/?leaf=t0" data-terms="READ     /     ARTIST’S ESSAY"><span>01</span>What the room keeps</a>
-<a href="/?leaf=t1" data-terms="PLAY     /     LISTENER’S GUIDE"><span>02</span>Four movements</a>
-<a href="/?leaf=plate1" data-terms="READ     /     PLATE I"><span>03</span>Before contact</a>
-<a href="/?leaf=plate2" data-terms="READ     /     PLATE II"><span>04</span>After the strike</a>
-<a href="/?leaf=t4" data-terms="KLAATELIER     /     COLLECTION ESSAY"><span>05</span>The inside of a circle</a>
-<a href="/?leaf=t5" data-terms="READ     /     LISTENING STUDY"><span>06</span>The missing beat</a>
+<input type="search" id="find" placeholder="Find a title or subject…" aria-label="Search the collected writing"><p id="result" role="status"></p>
+<div id="works"><details open><summary>Short works</summary><a href="/?leaf=t0" data-terms="room missing beat drum resonance READ     /     ARTIST’S ESSAY"><span>01</span>What the room keeps</a>
+<a href="/?leaf=t1" data-terms="ground anchor threshold gate rising pulse return path PLAY     /     LISTENER’S GUIDE"><span>02</span>Four movements</a>
+<a href="/?leaf=plate1" data-terms="bell drawing weight READ     /     PLATE I"><span>03</span>Before contact</a>
+<a href="/?leaf=plate2" data-terms="bell drum READ     /     PLATE II"><span>04</span>After the strike</a>
+<a href="/?leaf=t4" data-terms="jewelry brass copper KLAATELIER     /     COLLECTION ESSAY"><span>05</span>The inside of a circle</a>
+<a href="/?leaf=t5" data-terms="listening experiment rhythm READ     /     LISTENING STUDY"><span>06</span>The missing beat</a>
 </details><details ><summary>I　 Atlas of the Living Interval</summary><a href="/edition.html#leaf-01" data-terms="I　 Atlas of the Living Interval"><span>01</span>The Living Interval</a>
 <a href="/edition.html#leaf-02" data-terms="I　 Atlas of the Living Interval"><span>02</span>The Drone</a>
 <a href="/edition.html#leaf-03" data-terms="I　 Atlas of the Living Interval"><span>03</span>The Pulse</a>
@@ -119,11 +132,11 @@ h1 span{color:var(--rust)}
 <a href="/listening-field.html#leaf-19" data-terms="II　 The Listening Field"><span>19</span>The Body That Joins The Sound</a>
 <a href="/listening-field.html#leaf-20" data-terms="II　 The Listening Field"><span>20</span>The Moment And The Whole</a>
 <a href="/listening-field.html#leaf-21" data-terms="II　 The Listening Field"><span>21</span>The First Trace</a>
-</details><details ><summary>Field notes &amp; synthesis</summary><a href="/notes.html" data-terms="research"><span>01</span>Field notes</a>
-<a href="/research-reader.html" data-terms="research"><span>02</span>Research manuscript</a>
-<a href="/research.html#research-closeout" data-terms="research"><span>03</span>The Resonance Between</a>
-<a href="/research.html" data-terms="research"><span>04</span>Research synthesis</a>
-</details><details ><summary>Research register</summary><a href="/study.html?session=1" data-terms="1 SOUND / SPACE "><span>01</span>RESONANCE IS NOT “FREQUENCY MAGIC”</a>
+</details><details ><summary>Field notes &amp; synthesis</summary><a href="/notes/repetitive-drumming-and-time.html" data-terms="field notes"><span>01</span>Why Repetitive Drumming Can Change How Time Feels</a><a href="/notes/didgeridoo-more-than-one-note.html" data-terms="field notes"><span>02</span>Why a Didgeridoo Drone Is More Than One Note</a><a href="/notes/feeling-sound-and-vibration.html" data-terms="field notes"><span>03</span>Can You Feel Sound Without Touching a Speaker?</a><a href="/notes/musical-trance-and-absorption.html" data-terms="field notes"><span>04</span>What Science Actually Says About Musical Trance</a><a href="/notes/missing-beat-and-musical-expectation.html" data-terms="field notes"><span>05</span>Why a Missing Drumbeat Can Feel So Powerful</a><a href="/notes.html" data-terms="research"><span>↗</span>All field notes</a>
+<a href="/research-reader.html" data-terms="research"><span>↗</span>Research manuscript</a>
+<a href="/research.html#research-closeout" data-terms="research"><span>↗</span>The Resonance Between</a>
+<a href="/research.html" data-terms="research"><span>↗</span>Research synthesis</a>
+</details><details ><summary>Research register · 164</summary><a href="/study.html?session=1" data-terms="1 SOUND / SPACE "><span>01</span>RESONANCE IS NOT “FREQUENCY MAGIC”</a>
 <a href="/study.html?session=2" data-terms="2 BODY / TOUCH "><span>02</span>HOW THE BODY ACTUALLY FEELS VIBRATION</a>
 <a href="/study.html?session=3" data-terms="3 METHOD / EVIDENCE "><span>03</span>WHY LOW FREQUENCIES FEEL PHYSICAL</a>
 <a href="/study.html?session=4" data-terms="4 RHYTHM / TIME "><span>04</span>BEATS, PULSATION &amp; AMPLITUDE MODULATION</a>
@@ -291,15 +304,15 @@ h1 span{color:var(--rust)}
 <script>
 const input=document.getElementById("find");
 function filterIndex(){
- const q=input.value.toLowerCase().trim();let total=0;
+ const q=input.value.toLowerCase().trim();const loc=new URL(location.href);if(q)loc.searchParams.set("q",input.value);else loc.searchParams.delete("q");history.replaceState(history.state,"",loc);let total=0;
  document.querySelectorAll("#works details").forEach((d,i)=>{
- let n=0;d.querySelectorAll("a").forEach(a=>{a.hidden=!(a.textContent+" "+a.dataset.terms).toLowerCase().includes(q);if(!a.hidden)n++});
+ let n=0;d.querySelectorAll("a").forEach(a=>{a.hidden=!(a.textContent+" "+a.dataset.terms+" "+d.querySelector("summary").textContent).toLowerCase().includes(q);if(!a.hidden)n++});
  total+=n;d.hidden=!n;d.open=q?!!n:i===0
  });
- document.getElementById("result").textContent=q?total+" matches":"";
+ document.getElementById("result").textContent=q?(total===1?"1 match":total?total+" matches":"No matches. Try drone, breath or rhythm."):"";
 }
-input.addEventListener("input",filterIndex);filterIndex()
-</script><div class="research-links"><a href="/archive.html">OPEN THE RESEARCH ARCHIVE ↗</a><a href="/about.html">ABOUT KLAAT ↗</a></div></main>
-<footer class="bottom">KLAAT / PAUL HAGLER / 2026</footer>
+input.value=new URL(location.href).searchParams.get("q")||"";input.addEventListener("input",filterIndex);filterIndex()
+</script></main>
+<div id="kfoot"><a href="/">← Sound field</a><a href="/read.html">Collected writing</a><a href="/about.html">Paul Hagler</a><a href="mailto:paulallenhagler@gmail.com">Contact ↗</a></div>
 </body>
 </html>

@@ -112,10 +112,10 @@ footer a{text-decoration:none;color:var(--soft)}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F3RFL7WKH3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-F3RFL7WKH3')</script>
-</head>
+<link rel="stylesheet" href="/assets/klaat-sound.css?v=9"><script src="/assets/klaat-sound.js?v=9" defer></script></head>
 <body>
 <div class="progress" id="reading-progress" aria-hidden="true"></div>
-<header class="sitebar"><a class="brand" href="/" aria-label="KLAAT home">KLAAT</a><nav class="navlinks" aria-label="Main navigation"><a href="/">LISTEN</a><a href="#contents">INDEX</a><a href="/research.html">RESEARCH</a><a href="/archive.html">STUDIES</a></nav></header>
+<div id="kmast" role="navigation" aria-label="Main"><a href="/" aria-label="KLAAT home">KLAAT</a><button id="kplay" aria-pressed="false">Play</button><a href="/read.html">Read</a></div><div id="kmessage" role="status"></div><div id="klinks" role="navigation" aria-label="Collections"><a href="#contents">↓ Index</a><a href="/about.html">About</a><a href="/edition.html" aria-current="page">Book I</a><a href="/listening-field.html">Book II</a><a href="/notes.html">Notes</a><a href="/research.html">Research</a><a href="/archive.html">Studies</a></div>
 <main id="top">
 <section class="hero" aria-labelledby="book-title">
 <div class="hero-art" aria-hidden="true"><img src="/assets/fields/17-circle.webp" alt="" width="941" height="1672" fetchpriority="high"></div>
@@ -197,7 +197,7 @@ footer a{text-decoration:none;color:var(--soft)}
     <div class="leaf-bottom"><span>KLAAT / THE LIVING INTERVAL</span><a href="#contents">INDEX ↑</a></div>
   </div>
 </section>
-<section id="leaf-06" class="leaf reversed " aria-labelledby="title-5">
+<section id="leaf-06" data-field="held" class="leaf reversed " aria-labelledby="title-5">
   <div class="leaf-art">
     <figure class="plate"><a href="/assets/fields/14-prediction.webp" target="_blank" rel="noopener" aria-label="Open conceptual diagram for GROUND ANCHOR / PHASE I in a new tab"><img src="/assets/fields/14-prediction.webp" alt="Archaeosonic Diagrammatics: conceptual field drawing accompanying GROUND ANCHOR / PHASE I" loading="lazy" decoding="async" width="941" height="1672"></a>
     <figcaption><span>ATLAS / PLATE 06</span><span>ARCHAEOSONIC DIAGRAMMATICS</span></figcaption></figure>
@@ -210,7 +210,7 @@ footer a{text-decoration:none;color:var(--soft)}
     <div class="leaf-bottom"><span>KLAAT / THE LIVING INTERVAL</span><a href="#contents">INDEX ↑</a></div>
   </div>
 </section>
-<section id="leaf-07" class="leaf  " aria-labelledby="title-6">
+<section id="leaf-07" data-field="threshold" class="leaf  " aria-labelledby="title-6">
   <div class="leaf-art">
     <figure class="plate"><a href="/assets/fields/09-threshold.webp" target="_blank" rel="noopener" aria-label="Open conceptual diagram for THRESHOLD GATE / PHASE II in a new tab"><img src="/assets/fields/09-threshold.webp" alt="Archaeosonic Diagrammatics: conceptual field drawing accompanying THRESHOLD GATE / PHASE II" loading="lazy" decoding="async" width="941" height="1672"></a>
     <figcaption><span>ATLAS / PLATE 07</span><span>ARCHAEOSONIC DIAGRAMMATICS</span></figcaption></figure>
@@ -223,7 +223,7 @@ footer a{text-decoration:none;color:var(--soft)}
     <div class="leaf-bottom"><span>KLAAT / THE LIVING INTERVAL</span><a href="#contents">INDEX ↑</a></div>
   </div>
 </section>
-<section id="leaf-08" class="leaf reversed " aria-labelledby="title-7">
+<section id="leaf-08" data-field="division" class="leaf reversed " aria-labelledby="title-7">
   <div class="leaf-art">
     <figure class="plate"><a href="/assets/fields/13-body.webp" target="_blank" rel="noopener" aria-label="Open conceptual diagram for RISING PULSE / PHASE III in a new tab"><img src="/assets/fields/13-body.webp" alt="Archaeosonic Diagrammatics: conceptual field drawing accompanying RISING PULSE / PHASE III" loading="lazy" decoding="async" width="941" height="1672"></a>
     <figcaption><span>ATLAS / PLATE 08</span><span>ARCHAEOSONIC DIAGRAMMATICS</span></figcaption></figure>
@@ -237,7 +237,7 @@ footer a{text-decoration:none;color:var(--soft)}
     <div class="leaf-bottom"><span>KLAAT / THE LIVING INTERVAL</span><a href="#contents">INDEX ↑</a></div>
   </div>
 </section>
-<section id="leaf-09" class="leaf  " aria-labelledby="title-8">
+<section id="leaf-09" data-field="return" class="leaf  " aria-labelledby="title-8">
   <div class="leaf-art">
     <figure class="plate"><a href="/assets/fields/10-return.webp" target="_blank" rel="noopener" aria-label="Open conceptual diagram for RETURN PATH / PHASE IV in a new tab"><img src="/assets/fields/10-return.webp" alt="Archaeosonic Diagrammatics: conceptual field drawing accompanying RETURN PATH / PHASE IV" loading="lazy" decoding="async" width="941" height="1672"></a>
     <figcaption><span>ATLAS / PLATE 09</span><span>ARCHAEOSONIC DIAGRAMMATICS</span></figcaption></figure>
@@ -372,7 +372,7 @@ footer a{text-decoration:none;color:var(--soft)}
 </section>
 <section class="coda" aria-label="End of Book I"><span class="hairline"></span><p>BOOK I / ENDS</p><h2>The work remains<br><i>in the room.</i></h2><a href="#top">RETURN TO THE BEGINNING ↑</a></section>
 </main>
-<footer><span>KLAAT / ATLAS OF THE LIVING INTERVAL · BOOK I</span><span>PAUL HAGLER / 2026</span><a href="/research.html">RESEARCH ARCHIVE ↗</a></footer>
+<div id="kfoot"><a href="/">← Sound field</a><a href="/read.html">Collected writing</a><a href="/about.html">Paul Hagler</a><a href="mailto:paulallenhagler@gmail.com">Contact ↗</a></div>
 <script>
 (function(){
  const p=document.getElementById('reading-progress');let busy=false;
@@ -381,4 +381,4 @@ footer a{text-decoration:none;color:var(--soft)}
  addEventListener('resize',update,{passive:true});update();
 })();
 </script>
-</body></html>
+<script>document.querySelectorAll("[data-field]").forEach(section=>{const a=document.createElement("a");a.href="/#"+section.dataset.field;a.dataset.return="";a.textContent="Enter the field ↗";a.style.cssText="display:inline-block;padding:14px 0;font:12px monospace;letter-spacing:.08em;text-transform:uppercase;color:#ebb48f";(section.querySelector(".leaf-bottom")||section).append(a)})</script></body></html>
