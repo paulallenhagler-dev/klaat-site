@@ -1326,7 +1326,13 @@ function show(id,remember=true){
  out=title("24 fragments","The listening shelf")+'<p>Play a fragment alone or over the opening performance. Select it again to stop.</p><div class="choices">'+fragmentFiles.map((_,n)=>frag(n+1)).join("")+'</div>';
  }else return;
  page.innerHTML=out+'<p class="hint" id="notice" role="status"></p>';
- if(id==="lab"&&found.has("gap"))$("answer").innerHTML=item("echo","Interval · 2:1");if($("pitch")){$("pitch").oninput=plot;plot()}if(!panel.open)panel.showModal();panel.scrollTop=0;sync();$("folioTitle").focus({preventScroll:true});
+ if(id==="lab"&&found.has("gap"))$("answer").innerHTML=item("echo","Interval · 2:1");if($("pitch")){$("pitch").oninput=plot;plot()}if(!panel.open)panel.showModal();
+ const link=new URL(location.href);
+ if(/^t[0-5]$/.test(id))link.searchParams.set("leaf",id==="t2"?"plate1":id==="t3"?"plate2":id);
+ else if(/^(map|texts|lab|m[0-3])$/.test(id))link.searchParams.set("leaf",id);
+ else link.searchParams.delete("leaf");
+ history.replaceState(history.state,"",link);
+ panel.scrollTop=0;sync();$("folioTitle").focus({preventScroll:true});
 }
 function route(id,b){
  if(id==="tone"){toggleTone();return}if(id==="close"){panel.close();return}
@@ -1401,7 +1407,8 @@ for(const event of ['pointerover','focusin'])document.addEventListener(event,e=>
  if(mark&&(event==='focusin'&&mark.matches(':focus-visible')||e.pointerType==='mouse'))announce.textContent=mark.getAttribute('aria-label').replace(/^Enter /,'');
 });
 for(const event of ['pointerout','focusout','click'])document.addEventListener(event,()=>announce.textContent='');
-window.addEventListener('pagehide',()=>{kill();stopFragment();if(!audio.paused)stopAudio()});
+audio.addEventListener('loadedmetadata',()=>{try{const t=Number(sessionStorage.getItem('klaat-reading-position'));if(t>0&&t<audio.duration)audio.currentTime=t}catch{}},{once:true});
+window.addEventListener('pagehide',()=>{if(audio.currentTime>0)try{sessionStorage.setItem('klaat-reading-position',audio.currentTime)}catch{}kill();stopFragment();if(!audio.paused)stopAudio()});
 
 const art=$("vibration"),pen=art.getContext("2d");
 let stamp=0;

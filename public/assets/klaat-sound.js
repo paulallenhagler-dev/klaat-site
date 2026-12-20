@@ -13,10 +13,10 @@
    audio.addEventListener('loadedmetadata',()=>{try{const t=Number(sessionStorage.getItem(key));if(t>0&&t<audio.duration)audio.currentTime=t}catch{}},{once:true});
    window.addEventListener('pagehide',()=>{if(audio.currentTime>0)try{sessionStorage.setItem(key,audio.currentTime)}catch{}audio.pause()});
  }
- const clean=new AbortController();
+ let clean=new AbortController();
  for(const e of ['playing','pause','ended'])audio.addEventListener(e,sync,{signal:clean.signal});
  window.addEventListener('pagehide',()=>{if(host)clean.abort()});
- window.addEventListener('pageshow',sync);
+ window.addEventListener('pageshow',()=>{if(clean.signal.aborted){clean=new AbortController();for(const e of ['playing','pause','ended'])audio.addEventListener(e,sync,{signal:clean.signal})}sync()});
  sync();
  button.onclick=async()=>{if(host){host.toggle();return}if(!audio.paused){audio.pause();return}
  try{if(audio.error)audio.load();await audio.play()}catch{tell('Playback could not start. Try Play again.')}sync()};
@@ -24,13 +24,16 @@
  if(host){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();host.leave()}});
   document.getElementById('klinks').insertAdjacentHTML('beforeend','<a href="#" id="outside" target="_blank" rel="noopener">Open separately ↗</a>');
-  document.getElementById('outside').addEventListener('click',e=>e.currentTarget.href=location.href);
+  const separate=document.getElementById("outside");
+  separate.href=location.href;
+  addEventListener("hashchange",()=>separate.href=location.href);
+  separate.addEventListener("click",()=>separate.href=location.href);
  }
  document.addEventListener('click',e=>{
    const a=e.target.closest('a[href]');if(!a||a.target||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
    const u=new URL(a.href,location.href);if(u.origin!==location.origin)return;
    if(host&&['/','/index.html'].includes(u.pathname)){e.preventDefault();host.leave(u);return}
-   if(!host&&!audio.paused&&u.pathname!==location.pathname&&u.pathname.endsWith('.html')&&u.pathname!='/index.html'){
+   if(!host&&!audio.paused&&(u.pathname!==location.pathname||u.search!==location.search)&&u.pathname.endsWith('.html')&&u.pathname!='/index.html'){
     e.preventDefault();window.KlaatReader={audio,toggle,leave:(u)=>{document.getElementById("reading-layer")?.close();if(u)location.href=u.href}};
     launchReader(u.href);
    }
