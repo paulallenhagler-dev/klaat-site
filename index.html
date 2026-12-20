@@ -1163,7 +1163,7 @@ function save(id){found.add(id);try{localStorage.setItem("klaat_quarry_v1",JSON.
 const item=(id,label,end="↗")=>'<button class="row" data-go="'+id+'">'+label+'<span>'+end+'</span></button>';
 const title=(k,t)=>'<small>'+k+'</small><h2 tabindex="-1" id="folioTitle">'+t+'</h2>';
 const passage=l=>l[0]==="#"?"<h3>"+l.slice(1)+"</h3>":l[0]==="+"?"<blockquote>"+l.slice(1)+"</blockquote>":"<p>"+l+"</p>";
-const fieldRow=id=>item("field-"+id,(meta[id]?.[0]||id).replaceAll("\meta[id]?.[0]||id","\meta[id]?.[0]||idamp;"),been.has(id)?"●":"↗");
+const fieldRow=id=>item("field-"+id,meta[id]?.[0]||id,been.has(id)?"●":"↗");
 const movements=()=>names.map((n,i)=>item("m"+i,"0"+(i+1)+"　"+n,found.has("m"+i)?"●":"○")).join("");
 const frag=n=>'<button class="major" data-go="clip-'+n+'">▷ '+fragmentFiles[n-1].slice(3)+'</button>';
 const writings=()=>leaves.map((l,i)=>item("t"+i,l[1])).join("");
