@@ -160,7 +160,76 @@ header{padding:18px 20px 12px}.logo{width:109px}
   gtag('config', 'G-F3RFL7WKH3');
 </script>
 </head>
-<body class="is-home">
+<body class="is-home"><style>
+#room,#folio,#navigator{--c:#ef936f;--p:#ede5d8;--m:#b8ac9e;color:var(--p);font:16px/1.5 Georgia,serif}
+#room{position:fixed;inset:0;z-index:10;background:radial-gradient(ellipse at 68% 49%,#211b1c 0,#100f10 45%,#09090a 85%);overflow:auto;display:flex;flex-direction:column;padding:clamp(80px,11vh,120px) 6vw max(22px,env(safe-area-inset-bottom))}
+body:not(.is-home) #room,body.is-home #nodes,body.is-home #floor,body.is-home #navigator,body.is-home #field{display:none}
+#room button,#folio button,#navigator,#room a,#folio a{font:500 11px/1.4 monospace;letter-spacing:.11em;text-transform:uppercase;background:none;border:none;color:var(--p);text-decoration:none;cursor:pointer;padding:12px 0;min-height:44px}
+#room button:hover,#folio button:hover,#folio a:hover,#room a:hover,#navigator:hover{color:var(--c)}
+#room :focus-visible,#folio :focus-visible,#navigator:focus-visible{outline:2px solid #ef936f;outline-offset:2px}
+#room .stage{display:grid;grid-template-columns:40% 60%;align-items:center;flex:1}
+#room .intro{z-index:1}
+#room small,#folio small{display:block;color:var(--c);font:11px/1.6 monospace;letter-spacing:.14em;text-transform:uppercase}
+#room h1,#folio h2{font:normal clamp(52px,6.5vw,115px)/.97 Georgia,serif;letter-spacing:-.055em;margin:.32em 0}
+#room i,#folio blockquote{color:#d9b298;font-weight:normal}
+#room p{font:18px/1.45 Georgia,serif;color:#c9beb3;max-width:330px;margin:0 0 16px}
+#room .mainbtn,#folio .major{border-bottom:1px solid var(--c);color:var(--c)}
+#room .orb{position:relative;aspect-ratio:1;width:min(100%,68dvh);margin:auto}
+#engraving{width:100%;height:100%;display:block}
+#room .pin{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border:1px solid #eeb49b99;border-radius:50%;background:#181214de;color:#ffba91;transition:.2s}
+#room .pin:hover,#room .pin.found{background:#ed9c75;color:#151013;box-shadow:0 0 27px #d86c3c70}
+#room .pin:nth-of-type(1){left:24%;top:24%}#room .pin:nth-of-type(2){left:83%;top:34%}#room .pin:nth-of-type(3){left:70%;top:80%}#room .pin:nth-of-type(4){left:16%;top:65%}
+#room .pin:nth-of-type(5){left:50%;top:50%;border:0;background:none;color:#ffd3a4;font:22px Georgia}
+#room .shelf{border-top:1px solid #ffffff35;display:flex;gap:1em;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:8px}
+#room .shelf a{color:var(--m);letter-spacing:0;text-transform:none}
+#navigator{position:fixed;right:5vw;bottom:18px;z-index:13;background:#100f10db;padding:10px 14px}
+#folio{background:#141315;width:min(660px,100%);height:100dvh;max-height:100dvh;max-width:100%;border:0;border-left:1px solid #574943;margin:0 0 0 auto;padding:0;overscroll-behavior:contain}
+#folio::backdrop{background:#070609bb}
+#folio .bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 7%;background:#141315fa;border-bottom:1px solid #433a38;z-index:3}
+#folio article{padding:6% 8% 80px;font:19px/1.6 Georgia,serif}
+#folio h2{font-size:clamp(42px,6vw,64px);margin-bottom:.55em}
+#folio h3{font:normal 24px Georgia;color:#f1b28a;margin:28px 0 8px}
+#folio blockquote{margin:25px 0;font:italic 26px/1.3 Georgia}
+#folio .row{display:flex;justify-content:space-between;width:100%;border-top:1px solid #403936;text-align:left;align-items:center;font:20px Georgia;letter-spacing:0;text-transform:none;padding:15px 0}
+#folio .row span{color:var(--c);font:12px monospace}
+#folio .choices{display:flex;gap:8px 20px;flex-wrap:wrap;margin:18px 0}
+#folio .beat{border:1px solid #655252;flex:1;border-radius:50%;max-width:62px;aspect-ratio:1}
+#folio [aria-pressed=true]{background:#eb9b74;color:#161213}
+#folio .beat.now{outline:2px solid white;outline-offset:3px}
+#folio input{width:100%;accent-color:#ef936f}
+#folio .hint{color:#b8aca4;font:15px/1.5 Georgia}
+body:has(#folio[open]) #audioLabel{display:none}
+@media(max-width:760px){
+#room{padding:76px 6vw 20px;background:radial-gradient(ellipse at 50% 60%,#251b1d,#0b0a0b 63%)}
+#room .stage{display:flex;flex-direction:column;justify-content:center}
+#room .intro{text-align:center}#room h1{font-size:clamp(39px,10.7vw,65px);margin:.2em 0}#room h1 br{display:none}
+#room p{font-size:16px;max-width:310px;margin:8px auto 0}
+#room .orb{width:min(90vw,47dvh);min-width:238px}
+#room .shelf{gap:0 10px;justify-content:space-around}#room .shelf a{width:100%;text-align:center;padding:6px 0;min-height:28px}
+#room .shelf button{font-size:10px;letter-spacing:.05em}
+#navigator{bottom:12px}
+}
+body.old.is-home #room{display:none}body.old.is-home #field,body.old.is-home #nodes,body.old.is-home #navigator{display:block}body.old.is-home #floor{display:none}</style>
+<main id="room">
+<div class="stage">
+<div class="intro"><small>Paul Hagler &nbsp; / &nbsp; A resonance ritual</small>
+<h1>What the<br> room <i>keeps</i></h1>
+<p>One low note. A steady pulse. A place where a beat ought to be.</p>
+<button class="mainbtn" data-go="m0">Begin the four movements &nbsp; ↗</button>
+</div>
+<div class="orb" aria-label="Explore the four numbered movements">
+<canvas id="engraving" aria-hidden="true"></canvas>
+<button class="pin" data-go="m0" aria-label="I Ground Anchor">I</button>
+<button class="pin" data-go="m1" aria-label="II Threshold Gate">II</button>
+<button class="pin" data-go="m2" aria-label="III Rising Pulse">III</button>
+<button class="pin" data-go="m3" aria-label="IV Return Path">IV</button>
+<button class="pin" data-go="heart" aria-label="Listen at the center">✧</button>
+</div></div>
+<div class="shelf"><button data-go="map">Field map <span id="tally"></span></button><button data-go="lab">Pulse lab</button><button data-go="texts">Stories & essays</button><button data-go="classic">Original field ↗</button><a href="mailto:paulallenhagler@gmail.com">paulallenhagler@gmail.com</a></div>
+</main>
+<button id="navigator" data-go="map">Field map +</button>
+<dialog id="folio" aria-labelledby="folioTitle"><div class="bar"><button data-go="previous">← Back</button><button data-go="musicbar" id="playbar">Play</button><button data-go="close">Close ×</button></div><article id="leaf"></article></dialog>
+
 <canvas id="field" role="img" aria-label="An abstract interactive acoustic diagram: interrupted concentric rings and drifting contours. Explore the colored marks."></canvas>
 <figure id="approvedPoster" aria-hidden="true"><img id="approvedImage" alt="" decoding="async"><canvas id="motionField" width="941" height="1672"></canvas></figure>
 <div id="grain" aria-hidden="true"></div>
@@ -1046,7 +1115,7 @@ sound.addEventListener("click",function(){if(signalOn){stopAudio();return}playVa
 // Begin the source recording on the first touch of the interactive opening field.
 let entrySoundRequested=false;
 document.addEventListener("pointerdown",function(e){
- if(entrySoundRequested||signalOn||current!=="home")return;
+ if(e.target.closest("#folio,#room,#navigator")||entrySoundRequested||signalOn||current!=="home")return;
  if(e.target.closest("a,#sound,#back,.node.fragment"))return;
  entrySoundRequested=true;
  playVariation(0);
@@ -1054,7 +1123,7 @@ document.addEventListener("pointerdown",function(e){
 audio.addEventListener("pause",function(){if(signalOn)stopAudio()});
 audio.addEventListener("error",function(){$("audioLabel").textContent="AUDIO UNAVAILABLE";$("audioLabel").classList.add("active")});
 let last=0;function animate(ms){
- if(!document.hidden&&ms-last>(reduceMotion?400:mobile?55:33)){
+ if(!document.hidden&&(current!=="home"||document.body.classList.contains("old")||signalOn||fragmentPlaying)&&ms-last>(reduceMotion?400:mobile?55:33)){
   audioLevel();now=ms*.001;draw(now);
   if(approvedArt[current])drawMotion(now);
   last=ms
@@ -1077,6 +1146,124 @@ if(hash&&pages[hash]){
  history.replaceState({field:"home",routePath:["home"],enteredFromField:false},"","#home")
 }
 requestAnimationFrame(animate);
+function reboot(){
+const leaves=[["READ     /     ARTIST\u2019S ESSAY", "What the room keeps", "When I play the didgeridoo, I aim the open end down toward the floor. From where I sit, the sound is close enough that I can feel what my mouth is doing to it. Across the room, somebody else is hearing what the floor and the walls have done to it. We\u2019re already listening to two different versions of the piece.", "I\u2019m Paul Hagler. I call this work KLAAT.", "I play an agave didgeridoo and a frame drum at the same time. The two instruments give me a way to ask a question I keep coming back to. How long does a sound last?", "A drumbeat seems easy to measure. There\u2019s the instant my hand meets the skin, then a short tail of sound. But if I strike the drum four times at regular intervals and leave out the fifth, you may hear exactly where it ought to have been.", "+Where did that fifth beat happen?", "I can work with that space. I can let the drone carry on underneath it. I can come back late enough to make you question whether you had the pulse right. Or I can leave the drum alone and wait for you to find a rhythm somewhere inside the drone.", "That\u2019s one of the reasons I draw bodies with bells where their faces ought to be. I want to see what a creature would look like if the part of it that listened grew around the sound it expected to hear.", "By the time I finish playing, the ordinary sounds of the building have usually found their way into the piece. A fan turning. A chair taking somebody\u2019s weight. A car pulling away outside.", "Those sounds were here when we started. I wonder which one you\u2019ll hear first when I stop."], ["PLAY     /     LISTENER\u2019S GUIDE", "Four movements", "You can follow the whole piece by keeping track of one thing. Listen for the moment your attention moves from the drone to the drum, and see how long it takes to get back.", "#I     Ground Anchor", "A low C\u266f fills the room. Give it a little time. Listen near the bottom of the sound, then higher up, where a thin bright edge may come and go. You can move your head a few inches and hear whether the balance changes. This is the ground the rest of the piece will move across.", "#II     Threshold Gate", "The shape of the drone begins to shift. Something like a vowel opens inside it. A brief sound from the drum puts an edge on a change that was already underway. Looking back, it may be hard to say which instrument opened the gate.", "#III     Rising Pulse", "The tempo holds steady. The drum settles into a pattern long enough for you to anticipate the next stroke. The breath starts to put accents in other places. Try following one instrument at a time. Then let them run together. You might find a third rhythm in the spaces where the two almost meet.", "#IV     Return Path", "The drum begins leaving things out. You may find yourself keeping time for it. Eventually the low note is out there on its own again, carrying the memory of all those divisions. It thins, breaks and disappears.", "+Stay for the next sound. It belongs to wherever you are."], ["READ     /     A STORY FROM KLAAT     /     I", "The keeper of the bell", "In the oldest part of the quarry there lived a creature with a single bell for a head. It knelt so low that the lip of the bell hovered a finger\u2019s width above the stone.", "Every morning a cart came down the track. Where the track crossed a split in the rock, the wheels struck twice in quick succession. The keeper loved the small interval between those sounds. It could tell an empty cart from a full one by how much daylight fit between them.", "One winter the workers took up the track.", "On the first quiet morning the keeper lowered its head and waited. By noon the brass had touched the ground. It heard a trickle of water working its way beneath the stone.", "On the second morning it heard a little shower of grit fall from a ledge. On the third it heard a fox scratch behind its ear.", "Years passed. A pale line grew around the rim where the bell rested on the rock. Moss filled the grooves left by the wheels.", "Then, one afternoon, a child came walking through the quarry with two stones in her pocket. She sat on the old loading platform, took them out and struck them together.", "Once.", "The keeper lifted its head so fast a whole season\u2019s worth of leaves slid off its back.", "The child raised her hand to strike again. Before she could, a second knock came up through the platform beneath her feet.", "The keeper felt it too.", "It had come from somewhere inside its own chest."], ["READ     /     A STORY FROM KLAAT     /     II", "Return of the bells", "The child put one ear to the keeper\u2019s ribs. She could hear the old wheels crossing the split in the rock. Hundreds of carts. Each passing a little faster than the one before.", "\u201cIs it crowded in there?\u201d she asked.", "The keeper had never been asked a question. It leaned forward to make room for an answer.", "A seam opened down the length of its back. Two long curls of dark metal rose through the opening, soft at first, like the tips of ferns. As they hardened they turned outward, one toward the quarry wall and the other toward the road.", "Small bells hung beneath them. Each held a different distance between the first knock and the second.", "The child reached up and touched the nearest one. There was the quick reply of an empty cart. She touched another. A slow, heavy load of stone. On the last bell she heard only the first knock.", "They waited.", "A drop of water fell from the ledge into a shallow pool.", "The little bell moved.", "The child went home with both stones in her pocket. The keeper settled back onto its knees. Its old brass lip came to rest in the same pale circle it had worn into the ground.", "From the road you could still make out the shape of it against the wall, even after the sun went down. Two horns, each turned in a different direction. Between them a row of small, dark bells.", "One of them was always waiting for a sound the quarry had never made before."], ["KLAATELIER     /     COLLECTION ESSAY", "The inside of a circle", "There\u2019s a part of a bracelet you hardly ever get to see once it\u2019s finished. A narrow passage runs through every bead. Follow it all the way around and you end up where you started.", "That passage is where I begin thinking about a piece.", "I\u2019m drawn to metal because you know almost immediately how much of it you\u2019re wearing. A small change in the size of a bead can change the way the whole bracelet travels across the wrist. A heavy section rolls toward the underside. A flat spacer catches against its neighbor. A round bead turns under your thumb.", "With blackened brass and copper, I\u2019m interested in the line where the two surfaces meet. A bright edge can make a dark bead look deeper. Give that edge too much width and the copper takes over. I work on the spacing the same way I work on the distance between drum strokes.", "#A surface has a history", "A piece of shell changes as you turn it. A slice of agate reveals a long sequence of deposits in a space you can cover with a fingertip. On metal, a high spot may brighten with handling while a recess stays dark.", "Some of that change happens after the piece leaves my hands. Two people can start with similar bracelets and, over time, end up wearing visibly different objects.", "+I like the idea that the last person to work on a piece is the person who wears it.", "Klaatelier is the jewelry practice I\u2019ve developed alongside KLAAT. In one I\u2019m listening for the space between impacts. In the other I can hold that space between my fingers."], ["READ     /     FOR YOUNG LISTENERS", "A minute with Snaat", "+Hi, I\u2019m Snaat. I\u2019ve got a trick for making a drumbeat disappear. You can do it on your knee.", "#Find the beat", "Tap your knee four times, slowly and evenly. Give every tap the same amount of room. Do it again. This time, count out loud as you tap. One, two, three, four.", "#Hide one", "Keep counting. On four, let your hand come down and stop just before it touches your knee. Did you still know where the tap belonged? Try it with a friend. Can they tell which one you left out?", "#Find a sound that lasts", "Hum a comfortable note for a moment. Tap your knee while you hum. Which sound can you keep going? Which one do you have to start again every time?", "Paul does something like this in KLAAT. He uses a long, hollow instrument called a didgeridoo to make a low sound that keeps going. He plays a drum at the same time. During Rising Pulse, he changes how the drumbeats fit against the longer sound.", "#Catch the ending", "Stop tapping. Stop humming. Listen until you hear something that somebody else is doing. It could be a person, a bird or even the refrigerator.", "Here\u2019s my favorite part. Ask your friend what they heard first. You can be sitting right next to each other and come back with two different answers."]];
+const panel=$("folio"),page=$("leaf"),names=["Ground Anchor","Threshold Gate","Rising Pulse","Return Path"],roads=[["held","body","room"],["breath","threshold","suspension"],["division","interval","omission"],["return","trace","drift"]],clips=[1,15,4,10];
+let found=new Set(),stack=[],view="",timer=0,ac,mask=[1,1,1,1],step=0;
+try{found=new Set(JSON.parse(localStorage.getItem("klaat_quarry_v1")||"[]"))}catch{}
+const completed=()=>names.every((_,i)=>found.has("m"+i));
+function buried(){return ["threshold","omission","return"].every(k=>been.has(k))}
+function refresh(){
+ $("navigator").textContent=buried()?"Field map ✦":"Field map +";
+ document.querySelectorAll(".pin").forEach(b=>b.classList.toggle("found",found.has(b.dataset.go)));
+ $("tally").textContent=defs.filter(d=>been.has(d[0])).length+"/"+defs.length;
+ document.querySelector(".pin:last-of-type").textContent=completed()?"✦":"✧";
+}
+function save(id){found.add(id);try{localStorage.setItem("klaat_quarry_v1",JSON.stringify([...found]))}catch{}refresh()}
+const item=(id,label,end="↗")=>'<button class="row" data-go="'+id+'">'+label+'<span>'+end+'</span></button>';
+const title=(k,t)=>'<small>'+k+'</small><h2 tabindex="-1" id="folioTitle">'+t+'</h2>';
+const passage=l=>l[0]==="#"?"<h3>"+l.slice(1)+"</h3>":l[0]==="+"?"<blockquote>"+l.slice(1)+"</blockquote>":"<p>"+l+"</p>";
+const fieldRow=id=>item("field-"+id,(meta[id]?.[0]||id).replaceAll("\meta[id]?.[0]||id","\meta[id]?.[0]||idamp;"),been.has(id)?"●":"↗");
+const movements=()=>names.map((n,i)=>item("m"+i,"0"+(i+1)+"　"+n,found.has("m"+i)?"●":"○")).join("");
+const frag=n=>'<button class="major" data-go="clip-'+n+'">▷ '+fragmentFiles[n-1].slice(3)+'</button>';
+const writings=()=>leaves.map((l,i)=>item("t"+i,l[1])).join("");
+function kill(){clearInterval(timer);timer=0;document.querySelectorAll(".beat").forEach(b=>b.classList.remove("now"));if($("runLab"))$("runLab").textContent="Start pulse"}
+function tick(){
+ const i=step++%4;
+ document.querySelectorAll(".beat").forEach((b,n)=>b.classList.toggle("now",n===i));
+ if(!mask[i]||!ac)return;
+ const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+ o.frequency.setValueAtTime(i?260:190,t);o.frequency.exponentialRampToValueAtTime(i?118:78,t+.09);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.21,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.23);
+ o.connect(g).connect(ac.destination);o.start();o.stop(t+.24);
+}
+function sync(){
+ $("playbar").textContent=audio.paused?"Play":"Pause";
+ page.querySelectorAll('[data-go^="clip-"]').forEach(b=>{const i=+b.dataset.go.slice(5)-1;b.textContent=(fragmentIndex===i&&!fragmentAudio.paused?"Ⅱ ":"▷ ")+fragmentFiles[i].slice(3)});
+}
+function show(id,remember=true){
+ kill();if(fragmentPlaying)stopFragment();
+ if(remember&&view&&id!==view)stack.push(view);view=id;
+ let out="",i=Number(id[1]);
+ if(/^m[0-3]$/.test(id)){
+ save(id);
+ out=title("Movement　0"+(i+1)+" / 04",names[i])+passage(leaves[1][4+i*2])+'<div class="choices">'+frag(clips[i])+'<button data-go="lab">Pulse lab</button></div><small>Follow a mark</small>'+roads[i].map(fieldRow).join("")+item(i<3?"m"+(i+1):"heart",i<3?"Next · "+names[i+1]:"Return to the center","→");
+ }else if(id==="map"){
+ const seen=defs.filter(d=>been.has(d[0]));
+ out=title("Your path　/　"+seen.length+" of "+defs.length,"Field map")+movements()+ '<p class="hint">Follow the marks in each field. A filled dot means you’ve been there. Discoveries stay in this browser.</p>'+(buried()?item("buried","✦  The far wall"):'<p class="hint">A second passage opens where Form / Departure, Drum / Absence and Recognition meet.</p>')+item("wander",seen.length===defs.length?"Revisit a random field":"Find an unvisited field")+item("clips","Sound fragments")+item("heart",completed()?"The quarry":"The hollow center")+item("classic","Original field")+'<h3>Places you’ve reached</h3>'+(seen.map(d=>fieldRow(d[0])).join("")||'<p>Your first path will appear here.</p>');
+ }else if(id==="heart"){
+ out=title("The fifth mark",completed()?"The quarry":"The hollow center")+(completed()?'<p>The four rims have taken the shape of your hand. Under the floor, two stones knock together.</p>'+frag(23)+item("t2","The keeper of the bell")+item("echo","Beneath the track"):'<p>Touch all four numbered marks. Then come back to the small star at the center.</p>'+movements());
+ }else if(id==="buried"){
+ out=title("A hidden leaf　/　02","The far wall")+'<p>On the other side of the quarry a mason was taking the wall apart, block by block. Each evening he laid the stones out in the grass in the order he had removed them.</p><p>On the last day he crossed the empty ground. He stopped, turned and clapped his hands. For the first time he could hear the woods beyond the wall answer him.</p>'+frag(20)+fieldRow("witness");
+ }else if(id==="echo"){
+ out=title("A hidden leaf","Beneath the track")+'<p>Long after the child went home, a fox came to drink. It put one paw into the shallow water and pulled it out again. Four rings went across the pool.</p><p>From the hill above the quarry, the little bells looked exactly like the lights of a town.</p><p>For the first time in its life the keeper wondered who else might be awake.</p>'+frag(24)+item("t3","Return of the bells");
+ }else if(id==="lab"){
+ out=title("Listening experiment　/　72 bpm","The missing beat")+'<p>Start the pulse. Tap a number to silence it. Keep counting as the light crosses the gap.</p><div class="choices">'+mask.map((v,j)=>'<button class="beat" data-go="beat-'+j+'" aria-pressed="'+!!v+'">'+(j+1)+'</button>').join("")+'</div><button id="runLab" class="major" data-go="run">Start pulse</button><p class="hint">These are synthesized taps. Use Play above to layer the performance. Try leaving only the first tap.</p><div id="answer" aria-live="polite"></div>'+item("t5","Play with Snaat")+fieldRow("omission");
+ }else if(id==="texts"){
+ out=title("Paul Hagler　/　KLAAT","Stories & essays")+writings()+'<a class="row" href="/read.html">Books & research ↗</a><a class="row" href="/about.html">About KLAAT ↗</a>';
+ }else if(/^t[0-5]$/.test(id)){
+ const [tag,name,...pars]=leaves[i];out=title(tag,name)+pars.map(passage).join("")+(i===2?item("t3","Continue · Return of the bells"):i===5?item("lab","Try the missing beat"):i===1?item("m0","Enter the movements"):i===0?item("lab","Try the missing beat"):i===4?fieldRow("circle"):fieldRow("trace"))+item("texts","All writing");
+ }else if(id==="clips"){
+ out=title("24 fragments","The listening shelf")+'<p>Play a fragment alone or over the opening performance. Select it again to stop.</p><div class="choices">'+fragmentFiles.map((_,n)=>frag(n+1)).join("")+'</div>';
+ }else return;
+ page.innerHTML=out+'<p class="hint" id="notice" role="status"></p>';
+ if(!panel.open)panel.showModal();panel.scrollTop=0;sync();$("folioTitle").focus({preventScroll:true});
+}
+function route(id,b){
+ if(id==="close"){panel.close();return}
+ if(id==="previous"){if(stack.length)show(stack.pop(),false);else panel.close();return}
+ if(id==="musicbar"){sound.click();return}
+ if(id.startsWith("clip-")){playFragment(+id.slice(5),b);return}
+ if(id==="run"){if(timer){kill();return}try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{$("notice").textContent="Visual pulse only. Audio unavailable."}step=0;tick();timer=setInterval(tick,60000/72);b.textContent="Stop pulse";return}
+ if(id.startsWith("beat-")){
+ const n=+id.slice(5);mask[n]^=1;b.setAttribute("aria-pressed",!!mask[n]);
+ if(mask.join("")==="1000")save("gap");
+ $("answer").innerHTML=found.has("gap")?item("echo","A knock beneath the track"):"";return
+ }
+ if(id==="classic"){panel.close();document.body.classList.add("old");if(current!=="home")travel("home");return}
+ if(id==="wander"||id.startsWith("field-")){
+ const unseen=defs.filter(d=>!been.has(d[0])&&approvedArt[d[0]]),pool=unseen.length?unseen:defs.filter(d=>!been.has(d[0]));
+ const to=id==="wander"?(pool.length?pool:defs)[Math.floor(Math.random()*(pool.length||defs.length))][0]:id.slice(6);
+ panel.close();document.body.classList.remove("old");if(current!==to)travel(to);return
+ }
+ show(id)
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)route(b.dataset.go,b)});
+panel.addEventListener("close",()=>{if(panel.open)return;kill();stopFragment();stack=[];view=""});
+panel.addEventListener("click",e=>{if(e.clientX<panel.getBoundingClientRect().left)panel.close()});
+document.addEventListener("keydown",e=>{if(panel.open&&(e.key==="Escape"||e.key==="Backspace")){e.stopImmediatePropagation();e.preventDefault();panel.close()}},true);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)kill()});
+for(const el of [audio,fragmentAudio]){
+ for(const evt of ["playing","pause","ended"])el.addEventListener(evt,sync);
+ el.addEventListener("error",()=>{if(panel.open&&$("notice"))$("notice").textContent="This audio could not be loaded. Try a different fragment."});
+}
+$("homeLink").addEventListener("click",()=>document.body.classList.remove("old"));
+new MutationObserver(refresh).observe(layer,{childList:true});
+refresh();
+const req=new URLSearchParams(location.search).get("leaf");if(req){const url=new URL(location.href);url.searchParams.delete("leaf");history.replaceState(history.state,"",url)}if(/^(texts|t[0-5]|lab|map|m[0-3])$/.test(req))show(req);
+const paper=$("engraving"),ctx=paper.getContext("2d");
+paper.width=paper.height=1200;ctx.translate(600,600);
+let seed=1932;const rnd=()=>((seed=seed*16807%2147483647)/2147483647),tau=Math.PI*2;
+for(let j=0;j<154;j++){
+ ctx.beginPath();const f=j/153;
+ for(let k=0;k<=650;k++){
+ const a=tau*k/650,w=Math.sin(f*Math.PI),r=79+424*f+w*(60*Math.sin(3*a+f*6)+46*Math.cos(5*a-f*4)+19*Math.sin(10*a+f*14))+rnd()*2;
+ ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)
+ }
+ ctx.lineWidth=j%13===0?2.4:1.05;ctx.strokeStyle=(j%13===0?"#ffcb99":j%4===0?"#bea3d8":"#ec986b")+Math.floor(55+130*rnd()).toString(16);ctx.stroke()
+}
+for(let j=0;j<360;j++){
+ ctx.rotate(tau/360);ctx.fillStyle=j%5?"#d6ab8170":"#ffe4bdaa";ctx.fillRect(524,0,j%15?j%5?5:15:34,1.5)
+}
+for(let j=0;j<16500;j++){
+ const a=rnd()*tau,r=80+465*rnd();ctx.fillStyle=rnd()<.65?"#050402aa":"#f3d1a788";ctx.fillRect(Math.cos(a)*r,Math.sin(a)*r,1+rnd()*2,1+rnd()*2)
+}
+if(!reduceMotion){
+ let lastArt=0;function breathe(ms){if(!document.hidden&&current==="home"&&!panel.open&&ms-lastArt>55){paper.style.transform="rotate("+Math.sin(ms/7600)*3+"deg) scale("+(1+.012*Math.sin(ms/2000)+.035*signalEnergy)+")";lastArt=ms}requestAnimationFrame(breathe)}requestAnimationFrame(breathe)
+}
+}
+reboot();
+
 })();
 </script>
 </body>
